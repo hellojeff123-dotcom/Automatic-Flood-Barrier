@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FloodGuard | Monitoring System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+        <div class="brand">
+
+            <div class="brand-icon">🌊</div>
+
+            <div>
+                <h1>FLOODGUARD</h1>
+                <p>FLOOD BARRIER MONITORING SYSTEM</p>
+            </div>
+
+        </div>
+
+        <div class="connection-area">
+
+            <span id="connectionDot" class="dot"></span>
+
+            <span id="connectionText">Not Connected</span>
+
+            <button id="connectBtn" class="connect-btn">
+                CONNECT ARDUINO
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <!-- WELCOME -->
+        <section class="welcome">
+
+            <div>
+
+                <p class="eyebrow">SYSTEM DASHBOARD</p>
+
+                <h2>Flood Monitoring</h2>
+
+                <p>
+                    Monitor water levels and control your automatic flood barrier.
+                </p>
+
+            </div>
+
+            <div class="system-time">
+
+                <span id="currentDate">--</span>
+
+                <strong id="currentTime">--:--:--</strong>
+
+            </div>
+
+        </section>
+
+        <!-- ALERT BANNER -->
+        <section class="status-banner normal" id="alertBanner">
+
+            <div class="alert-icon">✓</div>
+
+            <div>
+
+                <h3 id="alertTitle">SYSTEM READY</h3>
+
+                <p id="alertMessage">
+                    Waiting for Arduino sensor data.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- DASHBOARD GRID -->
+        <section class="dashboard-grid">
+
+            <!-- WATER MONITORING -->
+            <div class="card water-card">
+
+                <div class="card-heading">
+
+                    <div>
+
+                        <p class="card-label">WATER LEVEL</p>
+
+                        <h3>Water Monitoring</h3>
+
+                    </div>
+
+                    <span class="card-icon">💧</span>
+
+                </div>
+
+                <div class="water-reading">
+
+                    <strong id="waterPercent">--</strong>
+
+                    <span>%</span>
+
+                </div>
+
+                <div class="progress-track">
+
+                    <div
+                        id="waterProgress"
+                        class="progress-fill">
+                    </div>
+
+                </div>
+
+                <div class="reading-details">
+
+                    <span>Sensor Reading</span>
+
+                    <strong id="sensorValue">No data</strong>
+
+                </div>
+
+                <div class="reading-details">
+
+                    <span>Water Condition</span>
+
+                    <strong id="waterStatus">Waiting</strong>
+
+                </div>
+
+            </div>
+
+            <!-- BARRIER STATUS -->
+            <div class="card barrier-card">
+
+                <div class="card-heading">
+
+                    <div>
+
+                        <p class="card-label">BARRIER STATUS</p>
+
+                        <h3>Flood Barrier</h3>
+
+                    </div>
+
+                    <span class="card-icon">🛡️</span>
+
+                </div>
+
+                <div class="barrier-display">
+
+                    <div class="barrier-symbol">▤</div>
+
+                    <h2 id="barrierStatus">UNKNOWN</h2>
+
+                    <p id="barrierDescription">
+                        Waiting for Arduino
+                    </p>
+
+                </div>
+
+                <div class="barrier-indicator">
+
+                    <span id="barrierDot" class="dot"></span>
+
+                    <span id="indicatorText">
+                        Status unavailable
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- WATER LEVEL HISTORY -->
+        <section class="card history-card">
+
+            <div class="card-heading">
+
+                <div>
+
+                    <p class="card-label">
+                        WATER LEVEL HISTORY
+                    </p>
+
+                    <h3>Previous Water Readings</h3>
+
+                </div>
+
+                <button
+                    id="clearHistoryBtn"
+                    class="clear-history-btn">
+
+                    CLEAR HISTORY
+
+                </button>
+
+            </div>
+
+            <p class="description">
+                Records of previously detected water levels.
+                Scroll inside the table to view older records.
+            </p>
+
+            <!-- SCROLLABLE HISTORY CONTAINER -->
+            <div class="history-table-container">
+
+                <table class="history-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Date and Time</th>
+
+                            <th>Sensor Reading</th>
+
+                            <th>Water Condition</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="historyTableBody">
+
+                        <tr>
+
+                            <td
+                                colspan="3"
+                                class="empty-history">
+
+                                No water history available yet.
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- MANUAL CONTROLS -->
+        <section class="card controls-card">
+
+            <div class="card-heading">
+
+                <div>
+
+                    <p class="card-label">MANUAL OPERATION</p>
+
+                    <h3>Barrier Controls</h3>
+
+                </div>
+
+                <span class="card-icon">🎮</span>
+
+            </div>
+
+            <p class="description">
+
+                Use these buttons to send commands to the Arduino.
+                Controls are available only when connected.
+
+            </p>
+
+            <div class="control-buttons">
+
+                <button
+                    type="button"
+                    id="openBtn"
+                    class="control-btn open-btn"
+                    disabled>
+
+                    ↑ OPEN BARRIER
+
+                </button>
+
+                <button
+                    type="button"
+                    id="closeBtn"
+                    class="control-btn close-btn"
+                    disabled>
+
+                    ↓ CLOSE BARRIER
+
+                </button>
+
+                <button
+                    type="button"
+                    id="stopBtn"
+                    class="control-btn stop-btn"
+                    disabled>
+
+                    ■ STOP MOTOR
+
+                </button>
+
+            </div>
+
+            <p id="commandMessage" class="command-message">
+
+                Connect your Arduino to enable controls.
+
+            </p>
+
+        </section>
+
+        <!-- SYSTEM INFORMATION -->
+        <section class="card information-card">
+
+            <p class="card-label">SYSTEM INFORMATION</p>
+
+            <h3>Connection Details</h3>
+
+            <div class="info-row">
+
+                <span>Device</span>
+
+                <strong>Arduino Uno</strong>
+
+            </div>
+
+            <div class="info-row">
+
+                <span>Connection</span>
+
+                <strong>USB Serial</strong>
+
+            </div>
+
+            <div class="info-row">
+
+                <span>Baud Rate</span>
+
+                <strong>9600</strong>
+
+            </div>
+
+            <div class="info-row">
+
+                <span>Last Update</span>
+
+                <strong id="lastUpdate">
+                    No data received
+                </strong>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+
+            <p>
+                FLOODGUARD © 2026 |
+                AUTOMATIC FLOOD BARRIER SYSTEM
+            </p>
+
+        </footer>
+
+    </main>
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,508 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1428;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+/* TOPBAR */
+
+.topbar {
+    background: #111f3a;
+    border-bottom: 1px solid #243b5e;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-icon {
+    font-size: 38px;
+}
+
+.brand h1 {
+    color: #37d8ff;
+    font-size: 23px;
+    letter-spacing: 2px;
+}
+
+.brand p {
+    color: #91a6c5;
+    font-size: 10px;
+    margin-top: 5px;
+    letter-spacing: 1px;
+}
+
+.connection-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #c4d3e9;
+    flex-wrap: wrap;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    display: inline-block;
+    border-radius: 50%;
+    background: #8996a9;
+}
+
+.dot.connected {
+    background: #21d99b;
+    box-shadow: 0 0 10px #21d99b;
+}
+
+.connect-btn {
+    background: #08bce8;
+    color: #071426;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.connect-btn:hover {
+    background: #54ddff;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+/* WELCOME SECTION */
+
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.eyebrow,
+.card-label {
+    color: #31cbed;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    font-weight: bold;
+}
+
+.welcome h2 {
+    font-size: 30px;
+    margin: 9px 0;
+}
+
+.welcome p:not(.eyebrow) {
+    color: #9eafc9;
+    font-size: 14px;
+}
+
+.system-time {
+    text-align: right;
+    color: #91a6c5;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.system-time strong {
+    color: #37d8ff;
+    font-size: 20px;
+}
+
+/* ALERT BANNER */
+
+.status-banner {
+    padding: 18px 22px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+    border: 1px solid;
+}
+
+.status-banner.normal {
+    background: #10352f;
+    border-color: #1d8b70;
+}
+
+.status-banner.warning {
+    background: #42351a;
+    border-color: #b58b2d;
+}
+
+.status-banner.danger {
+    background: #451e2a;
+    border-color: #d94c69;
+}
+
+.alert-icon {
+    font-size: 27px;
+}
+
+/* DASHBOARD GRID */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-bottom: 22px;
+}
+
+/* CARDS */
+
+.card {
+    background: #142541;
+    border: 1px solid #253c5d;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.card-heading h3 {
+    font-size: 19px;
+    margin-top: 8px;
+}
+
+.card-icon {
+    font-size: 27px;
+}
+
+/* WATER MONITORING */
+
+.water-reading {
+    margin-top: 28px;
+    margin-bottom: 18px;
+}
+
+.water-reading strong {
+    font-size: 55px;
+    color: #37d8ff;
+}
+
+.water-reading span {
+    font-size: 22px;
+    color: #9eafc9;
+}
+
+.progress-track {
+    height: 12px;
+    background: #253b5c;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #22c6f2;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.reading-details,
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #263c5c;
+    color: #a9bad2;
+    font-size: 13px;
+}
+
+.reading-details strong,
+.info-row strong {
+    color: #ffffff;
+}
+
+/* BARRIER DISPLAY */
+
+.barrier-display {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.barrier-symbol {
+    font-size: 65px;
+    color: #37d8ff;
+    margin-bottom: 12px;
+}
+
+.barrier-display h2 {
+    font-size: 25px;
+    color: #37d8ff;
+}
+
+.barrier-display p {
+    color: #9eafc9;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.barrier-indicator {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    color: #b5c5dc;
+    font-size: 12px;
+}
+
+/* CONTROL AND INFORMATION CARDS */
+
+.controls-card,
+.information-card {
+    margin-bottom: 22px;
+}
+
+.description {
+    color: #9eafc9;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 15px 0 20px;
+}
+
+/* CONTROL BUTTONS */
+
+.control-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.control-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 16px 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.control-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.open-btn {
+    background: #16c995;
+    color: #061e1a;
+}
+
+.close-btn {
+    background: #e6ad36;
+    color: #211803;
+}
+
+.stop-btn {
+    background: #e34d66;
+    color: white;
+}
+
+.control-btn:not(:disabled):hover {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.command-message {
+    color: #9eafc9;
+    font-size: 12px;
+    margin-top: 18px;
+}
+
+/* INFORMATION CARD */
+
+.information-card h3 {
+    margin-top: 8px;
+    margin-bottom: 12px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px 10px;
+    color: #7187a7;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* ======================================
+   WATER LEVEL HISTORY
+====================================== */
+
+.history-card {
+    margin-bottom: 22px;
+}
+
+.clear-history-btn {
+    background: #e34d66;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.clear-history-btn:hover {
+    background: #ff647c;
+}
+
+/* SCROLLABLE HISTORY PANEL */
+
+.history-table-container {
+    width: 100%;
+    max-height: 280px;
+    overflow-y: auto;
+    overflow-x: auto;
+    border: 1px solid #263c5c;
+    border-radius: 8px;
+    scrollbar-width: thin;
+    scrollbar-color: #3b5275 #111f3a;
+}
+
+/* HISTORY TABLE */
+
+.history-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    min-width: 550px;
+}
+
+.history-table th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #1b3151;
+    color: #37d8ff;
+    padding: 14px;
+    text-align: left;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.history-table td {
+    padding: 14px;
+    border-bottom: 1px solid #263c5c;
+    color: #c4d3e9;
+    font-size: 12px;
+}
+
+.history-table tr:hover td {
+    background: #1a304e;
+}
+
+.empty-history {
+    text-align: center;
+    color: #91a6c5 !important;
+    padding: 25px !important;
+}
+
+/* HISTORY STATUS COLORS */
+
+.history-normal {
+    color: #21d99b !important;
+    font-weight: bold;
+}
+
+.history-flood {
+    color: #ff647c !important;
+    font-weight: bold;
+}
+
+/* HISTORY SCROLLBAR */
+
+.history-table-container::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.history-table-container::-webkit-scrollbar-track {
+    background: #111f3a;
+    border-radius: 10px;
+}
+
+.history-table-container::-webkit-scrollbar-thumb {
+    background: #3b5275;
+    border-radius: 10px;
+}
+
+.history-table-container::-webkit-scrollbar-thumb:hover {
+    background: #5b7295;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .control-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome h2 {
+        font-size: 25px;
+    }
+
+    .system-time {
+        text-align: left;
+    }
+
+    .connection-area {
+        width: 100%;
+    }
+
+    .history-card .card-heading {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .history-table-container {
+        max-height: 250px;
+    }
+
+    .clear-history-btn {
+        width: 100%;
+    }
+
+}
